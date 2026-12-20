@@ -1525,3 +1525,53 @@ main .section.panel-section { padding-block: .3rem; }
   outline-offset: 3px;
   border-radius: 3px;
 }
+
+/* ---------- Mobile card stacking fix v17 ---------- */
+/* v7 turned card rows into a sideways carousel on phones. The official-links
+   list items had no fixed width, so all 6 squeezed into one row and text
+   broke one letter per line; info/life cards sat cut off at the edge.
+   Phones now stack cards full width; official links use 2 clean columns. */
+@media (max-width: 700px) {
+  .card-grid, .life-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: visible;
+    scroll-snap-type: none;
+    gap: .7rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+  .link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+    scroll-snap-type: none;
+    gap: .7rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+  .link-grid li { min-width: 0; }
+  .info-card, .life-card, .link-card {
+    flex: none;
+    width: auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .link-card { height: 100%; padding: .85rem .8rem; }
+  .link-title { line-height: 1.35; }
+  .link-desc { font-size: .86rem; line-height: 1.5; }
+}
+@media (max-width: 380px) {
+  .link-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Tap targets: at least 44px tall on the small controls the audit found. */
+.brand { min-height: 44px; display: inline-flex; align-items: center; }
+.site-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.text-btn { min-height: 44px; padding-inline: .6rem; }
+.info-card a { min-height: 44px; display: inline-flex; align-items: center; }
+.uni-compare-remove { width: 44px; height: 44px; }
+.footer-website a { display: inline-flex; align-items: center; min-height: 44px; }
