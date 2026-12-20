@@ -1575,3 +1575,26 @@ main .section.panel-section { padding-block: .3rem; }
 .info-card a { min-height: 44px; display: inline-flex; align-items: center; }
 .uni-compare-remove { width: 44px; height: 44px; }
 .footer-website a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- FAQ chevron spacing v18 ---------- */
+/* v13 set .faq-item summary { padding: .6rem 0 }, which wiped the earlier
+   padding-inline-end: 2.6rem, so question text ran under the chevron
+   (measured 0px end padding, 1-6px gap at 360/390px). Restore clear space:
+   text ends well before the chevron, chevron fixed at the inline end
+   (right in EN/Roman, left in Urdu RTL), row at least 44px tall. */
+.faq-item summary, .life-card summary {
+  padding-inline-end: 2.75rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.life-card summary { flex-direction: column; align-items: stretch; justify-content: center; }
+.faq-item summary::after, .life-card summary::after { inset-inline-end: .35rem; }
+.panel-summary { gap: 1rem; }
+.panel-plus { flex-shrink: 0; }
+/* Chevron must point down in RTL too: physical right border, not inline-end
+   (inline-end flips to the left border in Urdu and the arrow pointed sideways). */
+.faq-item summary::after, .life-card summary::after {
+  border-inline-end: none;
+  border-right: 2px solid var(--gold-text);
+}
